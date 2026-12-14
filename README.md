@@ -2,9 +2,41 @@
 
 LCK 경기 기록으로 선수와 팀 전력을 평가하고 시즌 최종 순위를 예측한 캡스톤디자인 프로젝트입니다.
 
+[LINEUP LAB 웹사이트 열기](https://lck-lineup-lab.pages.dev/)
+
 ## 왜 했나요
 
 팀의 승패 이력에 경기 중 전력 차이와 출전 선수의 기록까지 더하면 다음 세트와 최종 순위 예측에 어떤 차이가 생기는지 확인했습니다. 직접 예측한 결과를 웹에서 검토할 수 있도록 선수 평가, 라인업 비교, 순위 추이를 한곳에 구현했습니다.
+
+## 주요 기능
+
+### 1. 파워랭킹
+
+연도와 경기 구간을 골라 팀 전력 점수와 공식 GPR 순위를 비교할 수 있습니다.
+
+![LINEUP LAB 팀 파워랭킹과 공식 GPR 전환 화면](docs/screenshots/team-power-ranking.jpg)
+
+선수 파워에서는 포지션별 순위를 볼 수 있습니다. 선수 카드를 누르면 캐리력·교전·성장·시야·라인전 점수가 오각형 차트로 나옵니다.
+
+![LINEUP LAB 선수 파워랭킹과 5축 평점 차트](docs/screenshots/player-power-ranking.jpg)
+
+### 2. 라인업 메이커
+
+두 팀에서 출전할 선수를 골라 가상 대결을 만듭니다. 같은 포지션의 선수를 서로 바꾸면서 선수 5명의 합계 점수와 참고 승률이 어떻게 달라지는지 볼 수 있습니다.
+
+![LINEUP LAB 두 팀의 라인업과 가상 대결 승률](docs/screenshots/lineup-maker.jpg)
+
+### 3. 승패 예측
+
+세트 시작 전에 계산한 LINEUP LAB과 GPR 단독 모델의 승리확률을 실제 결과와 비교합니다. 팀별 예측 기록과 해당 시즌 전체 적중률을 확인할 수 있습니다.
+
+![LINEUP LAB 세트별 승리확률과 실제 경기 결과](docs/screenshots/set-predictions.jpg)
+
+### 4. 시즌 예측
+
+세트가 끝날 때마다 팀의 예상 최종 순위가 어떻게 달라졌는지 재생할 수 있습니다. 같은 시점에서 LINEUP LAB과 GPR 단독 모델의 예상 순위를 실제 최종 순위와 비교합니다.
+
+![LINEUP LAB 세트 진행에 따른 예상 최종 순위 추이와 GPR 비교 그래프](docs/screenshots/season-forecast.jpg)
 
 ## 어떻게 분석했나요
 
@@ -27,6 +59,5 @@ LCK 경기 기록으로 선수와 팀 전력을 평가하고 시즌 최종 순�
 
 - [최종 분석 노트북](lineup_lab.ipynb) · Jupyter에서 열고 Run All을 실행합니다. 필요한 분석 입력이 노트북에 포함되어 있습니다.
 - [최종보고서 PDF](report.pdf) · 자료, 모형 검증, 결과 해석을 설명합니다.
-- [LINEUP LAB 시연](https://lck-lineup-lab.pages.dev/) · 예측과 분석 화면을 볼 수 있습니다.
 
 분석 패키지는 `numpy pandas scipy scikit-learn matplotlib`입니다. 후보 분류 모형까지 다시 적합하려면 `xgboost`도 설치합니다.
